@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Decision Making & Recursion</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="masthead">
+    <h1>Decision Making<br><em>& Recursion</em></h1>
+    <div class="sub">Low-Level Design · Algorithms · JavaScript</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 1 — DECISION MAKING
+  ════════════════════════════════════════════════ -->
+  <div class="section-rule">
+    <h2>Decision Making</h2>
+    <span class="section-tag">if-else · switch</span>
+  </div>
+
+  <div class="card-grid">
+
+    <!-- Task D1: Leap Year Checker -->
+    <div class="card decision">
+      <div class="card-head">
+        <h3>Leap Year<br>Checker</h3>
+        <span class="task-num">D-01</span>
+      </div>
+      <div class="card-body">
+        <label>Year</label>
+        <input id="ly-year" type="number" placeholder="e.g. 2026" min="1" max="9999"/>
+
+        <button class="btn btn-d" onclick="checkLeapYear()">Check Year</button>
+
+        <div class="result" id="ly-result">
+          <div class="result-big" id="ly-answer"></div>
+          <div class="result-sub" id="ly-reason"></div>
+          <div class="trace" id="ly-trace"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Task D2: Ticket Pricing -->
+    <div class="card decision">
+      <div class="card-head">
+        <h3>Movie Ticket<br>Pricing</h3>
+        <span class="task-num">D-02</span>
+      </div>
+      <div class="card-body">
+        <label>Age</label>
+        <input id="tp-age" type="number" placeholder="e.g. 16" min="0" max="120"/>
+
+        <button class="btn btn-d" onclick="checkTicket()">Get Price</button>
+
+        <div class="result" id="tp-result">
+          <div class="result-big" id="tp-price"></div>
+          <div class="result-sub" id="tp-category"></div>
+          <div class="trace" id="tp-trace"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Task D3: Weather Clothing -->
+    <div class="card decision">
+      <div class="card-head">
+        <h3>Weather Clothing<br>Adviser</h3>
+        <span class="task-num">D-03</span>
+      </div>
+      <div class="card-body">
+        <label>Temperature (°C)</label>
+        <input id="wc-temp" type="number" placeholder="e.g. 15" min="-30" max="50"/>
+        <label>Raining?</label>
+        <div class="toggle-wrap">
+          <button class="tog on" id="tog-no" onclick="setRain(false)">No Rain</button>
+          <button class="tog"    id="tog-yes" onclick="setRain(true)">Raining</button>
+        </div>
+        <button class="btn btn-d" onclick="checkWeather()">Get Advice</button>
+        <div class="result" id="wc-result">
+          <div class="result-big" id="wc-outfit"></div>
+          <div class="result-sub" id="wc-detail"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /card-grid decision -->
+
+  <!-- ═══════════════════════════════════════════════
+       SECTION 2 — RECURSION
+  ════════════════════════════════════════════════ -->
+  <div class="section-rule">
+    <h2>Recursion</h2>
+    <span class="section-tag">base case · recursive case</span>
+  </div>
+
+  <div class="card-grid">
+
+    <!-- Task R1: Fibonacci -->
+    <div class="card recursion">
+      <div class="card-head">
+        <h3>Fibonacci<br>Sequence</h3>
+        <span class="task-num">R-01</span>
+      </div>
+      <div class="card-body">
+        <label>n-th term (0 – 25)</label>
+        <input id="fib-n" type="number" placeholder="e.g. 10" min="0" max="25"/>
+
+        <button class="btn btn-r" onclick="computeFib()">Compute F(n)</button>
+
+        <div class="result" id="fib-result">
+          <div class="result-big" id="fib-value"></div>
+          <div class="result-sub" id="fib-sub"></div>
+          <div class="trace" id="fib-seq"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Task R2: Palindrome Checker -->
+    <div class="card recursion">
+      <div class="card-head">
+        <h3>Palindrome<br>Checker</h3>
+        <span class="task-num">R-02</span>
+      </div>
+      <div class="card-body">
+        <label>String to check</label>
+        <input id="pal-str" type="text" placeholder='e.g. "A man a plan a canal Panama"'/>
+
+        <button class="btn btn-r" onclick="checkPalindrome()">Check</button>
+
+        <div class="result" id="pal-result">
+          <div class="result-big" id="pal-verdict"></div>
+          <div class="result-sub" id="pal-clean"></div>
+          <div class="trace" id="pal-trace"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Task R3: Power Function -->
+    <div class="card recursion">
+      <div class="card-head">
+        <h3>Power<br>Function</h3>
+        <span class="task-num">R-03</span>
+      </div>
+      <div class="card-body">
+        <div class="row2">
+          <div><label>Base</label><input id="pow-base" type="number" placeholder="e.g. 3"/></div>
+          <div><label>Exponent (≥0)</label><input id="pow-exp"  type="number" placeholder="e.g. 4" min="0"/></div>
+        </div>
+
+        <button class="btn btn-r" onclick="computePower()">Compute</button>
+
+        <div class="result" id="pow-result">
+          <div class="result-big" id="pow-value"></div>
+          <div class="result-sub" id="pow-sub"></div>
+          <div class="trace" id="pow-trace"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /card-grid recursion -->
+
+  <div class="footer">All · Tasks · Completed &nbsp;·&nbsp; Decision Making + Recursion</div>
+
+</div><!-- /page -->
+<script src="./script.js"></script>
+</body>
+</html>
